@@ -101,18 +101,15 @@ namespace Workshop
 
         public static Texture2D LoadTexture(string path)
         {
-            Texture2D tex = new Texture2D(25,25) ;
-            ToolbarControl.LoadImageFromFile(ref tex, "GameData/" + path);
-            return tex;
-#if false
             var texture = GameDatabase.Instance.GetTexture(path, false);
-            if (texture == null)
-            {
-                LogError($"Filter - Unable to load texture file {path}");
-                return new Texture2D(25, 25);
-            }
+            if (texture != null)
+                return texture;
+
+            // Fall back to reading the file from disk.
+            texture = new Texture2D(25, 25);
+            if (!ToolbarControl.LoadImageFromFile(ref texture, "GameData/" + path))
+                LogError($"Unable to load texture file {path}");
             return texture;
-#endif
         }
 
         public static string GetKisStats(AvailablePart part)

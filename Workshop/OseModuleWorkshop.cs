@@ -108,9 +108,9 @@
 
 
 
-        private readonly Texture2D _pauseTexture;
-        private readonly Texture2D _playTexture;
-        private readonly Texture2D _binTexture;
+        private Texture2D _pauseTexture;
+        private Texture2D _playTexture;
+        private Texture2D _binTexture;
 
         protected Recipe workshopRecipe;
 
@@ -153,6 +153,10 @@
         public OseModuleWorkshop()
         {
             _queue = new WorkshopQueue();
+        }
+
+        public override void OnAwake()
+        {
             _pauseTexture = WorkshopUtils.LoadTexture("Workshop/Assets/Icons/icon_pause");
             _playTexture = WorkshopUtils.LoadTexture("Workshop/Assets/Icons/icon_play");
             _binTexture = WorkshopUtils.LoadTexture("Workshop/Assets/Icons/icon_bin");

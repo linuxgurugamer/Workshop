@@ -124,6 +124,10 @@
         {
             _queue = new WorkshopQueue();
             //_broker = new ResourceBroker();
+        }
+
+        public override void OnAwake()
+        {
             _pauseTexture = WorkshopUtils.LoadTexture("Workshop/Assets/Icons/icon_pause");
             _playTexture = WorkshopUtils.LoadTexture("Workshop/Assets/Icons/icon_play");
             _binTexture = WorkshopUtils.LoadTexture("Workshop/Assets/Icons/icon_bin");
